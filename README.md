@@ -17,7 +17,7 @@ This is a functioning **0.1.0 foundation**, not the whole editorial roadmap. See
 
 ## Install and operate
 
-Requirements: WordPress 6.6+, PHP 8.3+. Install `wp-about-bible.zip` from a GitHub release; do not install GitHub's automatic source archive. Activate, then visit **Biblijos biblioteka â†’ Nustatymai**. Create the optional landing-page draft, review it, and publish when ready. You can also put the shortcodes in any ordinary page.
+Requirements: WordPress 6.6+, PHP 8.4+. Install `wp-about-bible.zip` from a GitHub release; do not install GitHub's automatic source archive. Activate, then visit **Biblijos biblioteka â†’ Nustatymai**. Create the optional landing-page draft, review it, and publish when ready. You can also put the shortcodes in any ordinary page.
 
 The homepage leads with eight topic cards, including topics awaiting publications. Replace a card illustration under **Biblijos biblioteka → Temos → Paveikslėlis** using the WordPress media library; bundled original SVG illustrations are the defaults. Search stays inside the library, with only topics and Bible books as filters.
 

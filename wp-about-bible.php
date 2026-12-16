@@ -5,7 +5,7 @@
  * Description: Lietuviška Biblijos pažinimo biblioteka: publikacijos, šaltiniai, temos ir tyrinėjimo keliai.
  * Version: 0.1.1
  * Requires at least: 6.6
- * Requires PHP: 8.3
+ * Requires PHP: 8.4
  * Author: Adventistai
  * License: GPL-2.0-or-later
  * Text Domain: wp-about-bible
