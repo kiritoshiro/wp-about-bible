@@ -118,7 +118,7 @@ define( 'ABIBLE_GITHUB_TOKEN', 'fixture-only-not-a-real-credential' );
 $updater = new ABible_Updater();
 $payload = "PK\x03\x04" . str_repeat( 'a', 40 );
 $asset_url = 'https://github.com/kiritoshiro/wp-about-bible/releases/download/v0.2.0/wp-about-bible.zip';
-$release = array( 'tag_name' => 'v0.2.0', 'html_url' => 'https://github.com/kiritoshiro/wp-about-bible/releases/tag/v0.2.0', 'draft' => false, 'prerelease' => false, 'body' => '<!-- abible-requirements:{"wordpress":"6.6","php":"8.3"} -->', 'assets' => array( array( 'name' => 'wp-about-bible.zip', 'id' => 42, 'size' => strlen( $payload ), 'digest' => 'sha256:' . hash( 'sha256', $payload ), 'url' => 'https://api.github.com/repos/kiritoshiro/wp-about-bible/releases/assets/42', 'browser_download_url' => $asset_url ) ) );
+$release = array( 'tag_name' => 'v0.2.0', 'html_url' => 'https://github.com/kiritoshiro/wp-about-bible/releases/tag/v0.2.0', 'draft' => false, 'prerelease' => false, 'body' => '<!-- abible-requirements:{"wordpress":"6.6","php":"8.4"} -->', 'assets' => array( array( 'name' => 'wp-about-bible.zip', 'id' => 42, 'size' => strlen( $payload ), 'digest' => 'sha256:' . hash( 'sha256', $payload ), 'url' => 'https://api.github.com/repos/kiritoshiro/wp-about-bible/releases/assets/42', 'browser_download_url' => $asset_url ) ) );
 $mode = 'good';
 $requests = array();
 $mock = static function ( $pre, $args, $url ) use ( &$release, &$mode, &$requests, $payload ) {
@@ -140,6 +140,7 @@ add_filter( 'pre_http_request', $mock, 10, 3 );
 delete_site_transient( ABible_Updater::RELEASE_CACHE_KEY );
 $check = $updater->filter_plugin_updates( new stdClass() );
 abible_assert( isset( $check->response[ plugin_basename( ABIBLE_FILE ) ] ), 'verified release offered' );
+abible_assert( '8.4' === $check->response[ plugin_basename( ABIBLE_FILE ) ]->requires_php, 'update states the required PHP version' );
 $cached = get_site_transient( ABible_Updater::RELEASE_CACHE_KEY );
 abible_assert( ! isset( $cached['assets'] ) && 42 === $cached['asset']['id'], 'cache holds only verified fields' );
 $info = $updater->filter_plugin_information( false, 'plugin_information', (object) array( 'slug' => dirname( plugin_basename( ABIBLE_FILE ) ) ) );
